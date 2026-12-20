@@ -23,7 +23,6 @@ O modelo de classificação Decision Tree é carregado a partir de um arquivo ex
 backend/
 ├── app.py
 ├── database.py
-├── database.db
 ├── models/
 │   ├── modelo_decision_tree.joblib
 │   ├── modelo_knn.joblib
@@ -31,6 +30,8 @@ backend/
 │   ├── modelo_svm.joblib
 │   └── metadados_modelo.json
 └── tests/
+│   ├── test_app.py
+│   ├── test_modelo.py
 ```
 
 ## 4. Funcionamento
