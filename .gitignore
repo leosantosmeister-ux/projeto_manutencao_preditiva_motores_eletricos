@@ -1,0 +1,18 @@
+# AMBIENTE VIRTUAL
+.venv/
+venv/
+
+# BANCO DE DADOS
+*.db
+*.sqlite
+*.sqlite3
+
+# CACHE PYTHON
+__pycache__/
+*.py[cod]
+
+# CACHE DOS TESTES
+.pytest_cache/
+
+# CONFIGURAÇÕES LOCAIS
+.env

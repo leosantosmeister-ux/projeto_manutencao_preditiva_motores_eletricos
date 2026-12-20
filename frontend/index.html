@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manutenção Preditiva de Motores Elétricos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Sistema de Manutenção Preditiva</h1>
+        <p>Monitoramento e análise de motores elétricos</p>
+    </header>
+
+    <main>
+
+        <!-- TELA INICIAL -->
+        <section id="tela-inicial" class="painel tela">
+            <h2>Bem-vindo ao sistema</h2>
+            <p>Selecione uma opção para continuar.</p>
+
+            <div class="acoes">
+                <button type="button" id="btn-nova-analise">
+                    Fazer análise do motor
+                </button>
+
+                <button type="button" id="btn-historico">
+                    Consultar análises anteriores
+                </button>
+            </div>
+        </section>
+
+        <!-- DADOS NOMINAIS DO MOTOR -->
+        <section id="tela-dados-nominais" class="painel tela" hidden>
+            <h2>Se você possuir, informe os dados nominais do motor</h2>
+
+            <form id="formulario-nominais">
+
+                <div class="grupo-campos">
+
+                    <div class="campo">
+                        <label for="potencia_nominal_kw">Potência nominal (kW)</label>
+                        <input type="number" id="potencia_nominal_kw" step="any" min="0">
+                    </div>
+
+                    <div class="campo">
+                        <label for="tensao_nominal_v">Tensão nominal (V)</label>
+                        <input type="number" id="tensao_nominal_v" step="any" min="0">
+                    </div>
+
+                    <div class="campo">
+                        <label for="corrente_nominal_a">Corrente nominal (A)</label>
+                        <input type="number" id="corrente_nominal_a" step="any" min="0">
+                    </div>
+
+                    <div class="campo">
+                        <label for="frequencia_hz">Frequência (Hz)</label>
+                        <input type="number" id="frequencia_hz" step="any" min="0">
+                    </div>
+
+                    <div class="campo">
+                        <label for="rotacao_rpm">Rotação (RPM)</label>
+                        <input type="number" id="rotacao_rpm" step="1" min="1">
+                    </div>
+
+                </div>
+
+                <div class="acoes">
+                    <button type="button" id="btn-voltar-inicial">Voltar</button>
+                    <button type="button" id="btn-proximo">Próximo</button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- DADOS MEDIDOS PELOS SENSORES -->
+        <section id="tela-dados-sensores" class="painel tela" hidden>
+            <h2>Informe os dados medidos no motor</h2>
+
+            <form id="formulario-sensores">
+
+                <div class="grupo-campos">
+
+                    <div class="campo">
+                        <label for="voltage_v">Tensão medida (V)</label>
+                        <input type="number" id="voltage_v" step="any" min="0" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="current_a">Corrente medida (A)</label>
+                        <input type="number" id="current_a" step="any" min="0" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="temperature_c">Temperatura (°C)</label>
+                        <input type="number" id="temperature_c" step="any" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="vibration_mm_s">Vibração (mm/s)</label>
+                        <input type="number" id="vibration_mm_s" step="any" min="0" required>
+                    </div>
+
+                </div>
+
+                <div class="acoes">
+                    <button type="button" id="btn-anterior">Anterior</button>
+                    <button type="submit">Analisar motor</button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- TELA DE CARREGAMENTO -->
+        <section id="tela-carregamento" class="painel tela" hidden>
+            <h2>Analisando</h2>
+            <p id="animacao-carregamento">.</p>
+        </section>
+
+        <!-- RESULTADO DA INTELIGÊNCIA ARTIFICIAL -->
+        <section id="tela-resultado" class="painel tela" hidden>
+            <h2>Resultado da análise</h2>
+
+            <div id="resultado" class="resultado"></div>
+
+            <div class="acoes">
+                <button type="button" id="btn-confirmar">
+                    Confirmar análise
+                </button>
+
+                <button type="button" id="btn-reprovar">
+                    Reprovar análise
+                </button>
+            </div>
+        </section>
+
+        <!-- AVALIAÇÃO DO TÉCNICO -->
+        <section id="tela-avaliacao" class="painel tela" hidden>
+            <h2>Avaliação do técnico</h2>
+
+            <div class="campo">
+                <label for="classificacao_tecnico">
+                    Classificação identificada pelo técnico
+                </label>
+
+                <select id="classificacao_tecnico" required>
+                    <option value="">Selecione uma classificação</option>
+                    <option value="normal">Normal</option>
+                    <option value="low">Baixo risco</option>
+                    <option value="moderate">Risco moderado</option>
+                    <option value="high">Alto risco</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="observacao_tecnico">Observações do técnico</label>
+                <textarea id="observacao_tecnico" rows="4"></textarea>
+            </div>
+
+            <div class="acoes">
+                <button type="button" id="btn-voltar-resultado">
+                    Voltar
+                </button>
+
+                <button type="button" id="btn-salvar-avaliacao">
+                    Salvar análise
+                </button>
+            </div>
+        </section>
+
+        <!-- HISTÓRICO DE ANÁLISES -->
+        <section id="tela-historico" class="painel tela" hidden>
+            <h2>Histórico de análises</h2>
+
+            <div id="lista-analises">
+                <p>As análises anteriores serão exibidas aqui.</p>
+            </div>
+
+            <div class="acoes">
+                <button type="button" id="btn-voltar-historico">
+                    Voltar ao início
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

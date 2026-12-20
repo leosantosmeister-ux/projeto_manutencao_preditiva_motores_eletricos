@@ -1,0 +1,40 @@
+{
+    "versao": "1.0.0",
+    "nome": "Sistema de Manutencao Preditiva de Motores Eletricos",
+    "algoritmo": "Decision Tree",
+    "arquivo": "modelo_decision_tree.joblib",
+    "data_treinamento": "2026-12-04",
+    "biblioteca": "Scikit-Learn",
+    "versao_scikit_learn": "1.6.1",
+    "dataset": "Industrial Motor Data",
+    "total_registros_treinamento": 6400,
+    "total_registros_teste": 1600,
+    "variaveis_entrada": [
+        "voltage_v",
+        "current_a",
+        "temperature_c",
+        "vibration_mm_s"
+    ],
+    "classes": [
+        "high",
+        "low",
+        "moderate",
+        "normal"
+    ],
+    "hiperparametros": {
+        "model__criterion": "entropy",
+        "model__max_depth": null,
+        "model__min_samples_leaf": 1,
+        "model__min_samples_split": 2
+    },
+    "metricas_validacao_cruzada": {
+        "f1_macro": 0.9996874992370586,
+        "desvio_padrao": 0.000382733706718361
+    },
+    "metricas_teste": {
+        "Accuracy": 1.0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1-score": 1.0
+    }
+}
