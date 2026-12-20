@@ -1,4 +1,4 @@
-# Frontend — Sistema de Manutenção Preditiva de Motores Elétricos
+# Frontend — Sistema de Manutenção Preditiva para Motores Elétricos
 
 ## 1. Sobre o projeto
 
