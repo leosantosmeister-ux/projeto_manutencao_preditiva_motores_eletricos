@@ -2,7 +2,7 @@
 
 ## 1. Sobre o projeto
 
-O frontend é responsável pela interface de interação entre o usuário e o Sistema de Manutenção Preditiva de Motores Elétricos.
+O frontend é responsável pela interface de interação entre o usuário e o Sistema de Manutenção Preditiva para Motores Elétricos.
 
 Por meio da interface, o usuário pode informar os dados nominais do motor, inserir as medições dos sensores, visualizar a classificação gerada pelo modelo de Machine Learning, registrar uma avaliação técnica e consultar o histórico de análises.
 
